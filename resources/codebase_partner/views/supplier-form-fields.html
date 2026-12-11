@@ -1,0 +1,33 @@
+<div class="form-row">
+    <div class="form-group col-md-6">
+        <label for="name">Full name</label>
+        <input value="{{supplier.name}}" type="text" class="form-control{{#fieldErrors.name}} is-invalid{{/fieldErrors.name}}" id="name" name="name" maxlength="255" autocomplete="name" placeholder="e.g. Tan Wei Ming">
+        {{#fieldErrors.name}}<div class="invalid-feedback">{{fieldErrors.name}}</div>{{/fieldErrors.name}}
+    </div>
+    <div class="form-group col-md-6">
+        <label for="email">Email</label>
+        <input value="{{supplier.email}}" type="email" class="form-control{{#fieldErrors.email}} is-invalid{{/fieldErrors.email}}" id="email" name="email" maxlength="255" autocomplete="email" placeholder="e.g. weiming@example.com">
+        {{#fieldErrors.email}}<div class="invalid-feedback">{{fieldErrors.email}}</div>{{/fieldErrors.email}}
+    </div>
+    <div class="form-group col-12">
+        <label for="address">Address</label>
+        <input value="{{supplier.address}}" type="text" class="form-control{{#fieldErrors.address}} is-invalid{{/fieldErrors.address}}" id="address" name="address" maxlength="255" autocomplete="street-address" placeholder="Street and number">
+        {{#fieldErrors.address}}<div class="invalid-feedback">{{fieldErrors.address}}</div>{{/fieldErrors.address}}
+    </div>
+    <div class="form-group col-md-6">
+        <label for="city">City</label>
+        <input value="{{supplier.city}}" type="text" class="form-control{{#fieldErrors.city}} is-invalid{{/fieldErrors.city}}" id="city" name="city" maxlength="255" autocomplete="address-level2">
+        {{#fieldErrors.city}}<div class="invalid-feedback">{{fieldErrors.city}}</div>{{/fieldErrors.city}}
+    </div>
+    <div class="form-group col-md-6">
+        <label for="state">State</label>
+        <input value="{{supplier.state}}" type="text" class="form-control{{#fieldErrors.state}} is-invalid{{/fieldErrors.state}}" id="state" name="state" maxlength="255" autocomplete="address-level1">
+        {{#fieldErrors.state}}<div class="invalid-feedback">{{fieldErrors.state}}</div>{{/fieldErrors.state}}
+    </div>
+    <div class="form-group col-md-6">
+        <label for="phone">Mobile phone</label>
+        <input value="{{supplier.phone}}" type="tel" class="form-control{{#fieldErrors.phone}} is-invalid{{/fieldErrors.phone}}" id="phone" name="phone" maxlength="20" autocomplete="tel" aria-describedby="phoneHelp">
+        {{#fieldErrors.phone}}<div class="invalid-feedback">{{fieldErrors.phone}}</div>{{/fieldErrors.phone}}
+        <small id="phoneHelp" class="form-text text-muted">Digits only, optional country code, e.g. +60123456789</small>
+    </div>
+</div>

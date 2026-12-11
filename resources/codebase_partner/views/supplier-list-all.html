@@ -1,0 +1,86 @@
+{{>header}}
+{{>nav}}
+<main id="main" class="container page">
+    <div class="page-head">
+        <div>
+            <h1>Students</h1>
+            <p class="page-sub">{{count}} {{#q}}result(s) for “{{q}}”{{/q}}{{^q}}student record(s){{/q}}</p>
+        </div>
+        <a class="btn btn-primary" href="/supplier-add">Add student</a>
+    </div>
+
+    {{#msg}}<div class="alert alert-success flash" role="status">{{msg}}</div>{{/msg}}
+
+    <form class="search-bar" method="GET" action="/students" role="search">
+        <label class="sr-only" for="q">Search students</label>
+        <input id="q" class="form-control" type="search" name="q" value="{{q}}" maxlength="100" placeholder="Search by name, email, city or state">
+        <button class="btn btn-primary" type="submit">Search</button>
+        {{#q}}<a class="btn btn-outline-secondary" href="/students">Clear</a>{{/q}}
+    </form>
+
+    <div class="panel panel-flush">
+        {{#hasStudents}}
+        <div class="table-responsive">
+            <table class="table data-table mb-0">
+                <thead>
+                <tr>
+                    <th scope="col">Student</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col" class="text-right">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {{#students}}
+                <tr>
+                    <td>
+                        <div class="cell-main">{{name}}</div>
+                        <div class="cell-sub">{{email}}</div>
+                    </td>
+                    <td>
+                        <div class="cell-main">{{address}}</div>
+                        <div class="cell-sub">{{city}}, {{state}}</div>
+                    </td>
+                    <td class="text-nowrap">{{phone}}</td>
+                    <td class="text-right text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/supplier-update/{{id}}">Edit</a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#delete-{{id}}">Delete</button>
+                    </td>
+                </tr>
+                {{/students}}
+                </tbody>
+            </table>
+        </div>
+        {{/hasStudents}}
+        {{^hasStudents}}
+        <div class="empty-state">
+            <h2>No students found</h2>
+            {{#q}}<p>Nothing matches “{{q}}”. Try another search or <a href="/students">show all students</a>.</p>{{/q}}
+            {{^q}}<p>Add the first student to start the list.</p>{{/q}}
+        </div>
+        {{/hasStudents}}
+    </div>
+
+    {{#students}}
+    <div class="modal fade" id="delete-{{id}}" tabindex="-1" role="dialog" aria-labelledby="delete-{{id}}-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="delete-{{id}}-title">Delete this student?</h2>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <strong>{{name}}</strong> will be removed from the records. This cannot be undone.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancel</button>
+                    <form action="/supplier-remove/{{id}}" method="POST" class="m-0">
+                        <button type="submit" class="btn btn-danger">Delete student</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{/students}}
+</main>
+{{>footer}}

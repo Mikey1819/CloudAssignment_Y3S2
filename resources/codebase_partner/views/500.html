@@ -1,0 +1,12 @@
+{{>header}}
+{{>nav}}
+<main id="main" class="container page page-narrow">
+    <section class="panel message-panel">
+        <p class="message-code">Error</p>
+        <h1>Something went wrong</h1>
+        {{#message}}<p class="page-sub">{{message}}</p>{{/message}}
+        <p class="page-sub">Please try again in a moment.</p>
+        <a class="btn btn-primary" href="/">Back to the dashboard</a>
+    </section>
+</main>
+{{>footer}}

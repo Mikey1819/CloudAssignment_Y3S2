@@ -1,0 +1,159 @@
+/* Student Records - redesigned interface (BMIT3273 Module B)
+   One system: one brand colour, one radius, one card style, one button pair. */
+
+:root {
+    --brand: #1d4f91;
+    --brand-dark: #163d70;
+    --brand-tint: #e8eef7;
+    --ink: #1c2430;
+    --muted: #5c6777;
+    --line: #e2e7ee;
+    --ground: #f4f6f9;
+    --surface: #ffffff;
+    --danger: #b42318;
+    --radius: 10px;
+}
+
+html, body { height: 100%; }
+body {
+    display: flex;
+    flex-direction: column;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+}
+main { flex: 1 0 auto; }
+a { color: var(--brand); }
+a:hover { color: var(--brand-dark); }
+
+/* keyboard users: skip link and a visible focus ring */
+.skip-link {
+    position: absolute; left: 12px; top: -48px; z-index: 1000;
+    background: var(--brand); color: #fff; padding: 8px 14px; border-radius: var(--radius);
+}
+.skip-link:focus { top: 12px; color: #fff; }
+a:focus-visible, button:focus-visible, .btn:focus-visible, .form-control:focus {
+    outline: 3px solid rgba(29, 79, 145, .35);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* ---------- top bar ---------- */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+.brand:hover { text-decoration: none; color: var(--ink); }
+.brand-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: var(--radius);
+    background: var(--brand); color: #fff; font-weight: 700; letter-spacing: .5px;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-size: 16px; }
+.brand-text small { color: var(--muted); font-size: 13px; }
+.topnav { display: flex; align-items: center; gap: 6px; }
+.topnav-link { color: var(--muted); padding: 8px 12px; border-radius: var(--radius); font-weight: 500; }
+.topnav-link:hover { color: var(--ink); background: var(--ground); text-decoration: none; }
+.topnav-link.active { color: var(--brand); background: var(--brand-tint); }
+.topnav-cta { margin-left: 8px; }
+
+/* ---------- page layout ---------- */
+.page { padding-top: 32px; padding-bottom: 48px; }
+.page-narrow { max-width: 860px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.page-head h1 { font-size: 28px; font-weight: 700; margin: 0; }
+.page-sub { color: var(--muted); margin: 4px 0 0; }
+.crumbs { font-size: 14px; color: var(--muted); margin-bottom: 8px; display: flex; gap: 8px; }
+
+/* ---------- panels (the one card style) ---------- */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+.panel h2 { font-size: 17px; font-weight: 600; margin: 0 0 14px; }
+.panel-flush { padding: 0; overflow: hidden; }
+.panel-note { color: var(--muted); margin: 12px 0 0; }
+
+/* ---------- dashboard ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.stat-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 24px; display: flex; flex-direction: column; gap: 4px;
+}
+.stat-label { color: var(--muted); font-size: 14px; }
+.stat-value { font-size: 34px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+.home-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.latest-name { font-size: 20px; font-weight: 600; margin: 0 0 14px; }
+
+/* ---------- search ---------- */
+.search-bar { display: flex; align-items: stretch; gap: 8px; margin-bottom: 16px; }
+.search-bar .btn { display: inline-flex; align-items: center; justify-content: center; }
+.search-bar .form-control { flex: 1; }
+.panel .search-bar { margin-bottom: 0; }
+
+/* ---------- table ---------- */
+.data-table thead th {
+    background: #f8fafc; color: var(--muted); font-size: 13px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .4px; border-bottom: 1px solid var(--line); border-top: 0;
+    padding: 12px 20px;
+}
+.data-table td { padding: 14px 20px; vertical-align: middle; border-top: 1px solid var(--line); }
+.data-table tbody tr:hover { background: #fafbfd; }
+.cell-main { font-weight: 600; }
+.cell-sub { color: var(--muted); font-size: 13px; }
+.data-table .btn + .btn { margin-left: 6px; }
+.empty-state { padding: 48px 24px; text-align: center; }
+.empty-state h2 { font-size: 18px; }
+.empty-state p { color: var(--muted); margin: 0; }
+
+/* ---------- forms ---------- */
+.form-panel label { font-weight: 600; font-size: 14px; }
+.form-control { border-color: #cfd6df; border-radius: 8px; height: calc(1.5em + 1rem + 2px); }
+.form-control:focus { border-color: var(--brand); }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 20px; }
+.danger-zone { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; border-color: #f3c7c2; flex-wrap: wrap; }
+.danger-zone h2 { color: var(--danger); margin-bottom: 4px; }
+.danger-zone p { color: var(--muted); margin: 0; }
+
+/* ---------- buttons (one pair: solid primary + outline) ---------- */
+.btn { border-radius: 8px; font-weight: 500; transition: background-color .15s, border-color .15s, transform .05s; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--brand); border-color: var(--brand); }
+.btn-primary:hover, .btn-primary:focus { background: var(--brand-dark); border-color: var(--brand-dark); }
+.btn-outline-primary { color: var(--brand); border-color: var(--brand); }
+.btn-outline-primary:hover { background: var(--brand); border-color: var(--brand); }
+
+/* ---------- messages ---------- */
+.alert { border-radius: var(--radius); }
+.message-panel { text-align: center; padding: 48px 24px; }
+.message-code { color: var(--brand); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.message-panel h1 { font-size: 26px; }
+.message-panel .btn { margin-top: 16px; }
+.modal-content { border-radius: var(--radius); border: 0; }
+.modal-title { font-size: 18px; font-weight: 600; }
+
+/* ---------- footer ---------- */
+.site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 13px; }
+.footer-inner { display: flex; justify-content: space-between; gap: 12px; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; }
+.served-by code { color: var(--brand); background: var(--brand-tint); padding: 2px 6px; border-radius: 6px; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 767px) {
+    .stat-grid, .home-grid { grid-template-columns: 1fr; }
+    .page-head h1 { font-size: 24px; }
+    .search-bar { flex-wrap: wrap; }
+    .search-bar .form-control { flex: 1 1 100%; }
+    .search-bar .btn { flex: 1; }
+    .topnav { width: 100%; padding-bottom: 10px; }
+
+    /* the table becomes one card per student */
+    .data-table thead { display: none; }
+    .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+    .data-table tr { padding: 14px 16px; border-top: 1px solid var(--line); }
+    .data-table tr:first-child { border-top: 0; }
+    .data-table td { padding: 2px 0; border: 0; text-align: left !important; }
+    .data-table td:last-child { padding-top: 10px; }
+}
