@@ -4,7 +4,7 @@
 # and runs it as a systemd service so it restarts automatically if it ever stops.
 #
 # >>> Replace YOUR-GITHUB-USER and YOUR-REPO below before using it. <<<
-REPO_ZIP="https://github.com/YOUR-GITHUB-USER/YOUR-REPO/archive/refs/heads/main.zip"
+REPO_ZIP="https://github.com/Mikey1819/CloudAssignment_Y3S2/archive/refs/heads/main.zip"
 
 apt update -y
 apt install nodejs unzip wget npm mysql-client -y
